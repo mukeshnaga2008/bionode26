@@ -101,3 +101,21 @@ bionode26/
    npm run build
    npm start
    ```
+
+---
+
+## Limitations
+
+- **Single-Node SQLite Architecture:** Uses local `better-sqlite3` (`bionode26.db`) with WAL mode, ideal for single-server hackathon execution; multi-region cloud scaling would require migrating to PostgreSQL.
+- **SMTP Dependency:** Automated team confirmation emails require valid external SMTP credentials in `.env.local`.
+
+## Development Roadmap
+
+- [x] Public portal, team registration, Round 1/2 judging portals, admin audit logs, XLSX import/export, and SSE live stage reveal.
+- [ ] Add integration tests for judging score aggregation and atomic stage-reveal state locks.
+- [ ] Optional PostgreSQL adapter for multi-instance deployment.
+
+## License
+
+Licensed under the [MIT License](./LICENSE).
+
