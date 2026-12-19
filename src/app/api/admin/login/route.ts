@@ -1,6 +1,14 @@
+import crypto from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 
 const ADMIN_PASSWORD = process.env.BIONODE26_ADMIN_PASS;
+
+function safeCompare(input: string, expected: string): boolean {
+  const a = Buffer.from(input);
+  const b = Buffer.from(expected);
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -13,7 +21,7 @@ export async function POST(req: NextRequest) {
 
     const { password } = await req.json();
 
-    if (password === ADMIN_PASSWORD) {
+    if (typeof password === 'string' && safeCompare(password, ADMIN_PASSWORD)) {
       const response = NextResponse.json({ success: true, message: 'Authenticated successfully' });
       
       // Set secure HTTP-only cookie
